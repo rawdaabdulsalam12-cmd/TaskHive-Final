@@ -1,0 +1,22 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Home | TaskHive{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Open Tasks</h1>
+
+    {% if tasks %}
+        {% for task in tasks %}
+            <div class="card">
+                <h3><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></h3>
+                <span class="badge">{{ task.category }}</span>
+                <span class="badge status-{{ task.status }}">{{ task.status }}</span>
+                <p>{{ task.description|truncatewords:25 }}</p>
+                <p><strong>Budget:</strong> ${{ task.budget }} &nbsp;|&nbsp;
+                   <strong>Posted by:</strong> {{ task.created_by.username }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No open tasks right now. Be the first to <a href="{% url 'post_task' %}">post one</a>!</p>
+    {% endif %}
+{% endblock %}

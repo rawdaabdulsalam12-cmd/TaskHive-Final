@@ -1,0 +1,15 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Post a Task | TaskHive{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Post a New Task</h1>
+
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Post Task</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Register | TaskHive{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Create an Account</h1>
+
+    <div class="card" style="max-width: 420px;">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+        <p style="margin-top:1rem;">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+    </div>
+{% endblock %}

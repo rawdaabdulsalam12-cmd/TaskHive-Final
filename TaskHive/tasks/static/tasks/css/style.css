@@ -1,0 +1,228 @@
+/* ==========================================================================
+   TaskHive - color palette
+   beige  #f3ead6  (background)
+   purple #6c4a8e  (primary / accents)
+   brown  #5a3e2b  (headings / dark text)
+   white  #ffffff  (cards / surfaces)
+   ========================================================================== */
+
+:root {
+    --beige: #f3ead6;
+    --beige-dark: #e6d9b8;
+    --purple: #6c4a8e;
+    --purple-dark: #533870;
+    --brown: #5a3e2b;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: var(--beige);
+    color: var(--brown);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--purple);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--purple-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: var(--brown);
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .brand {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar .brand span {
+    color: var(--beige);
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.navbar-links a {
+    color: var(--beige);
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: var(--white);
+}
+
+.navbar-links .btn {
+    background-color: var(--purple);
+    color: var(--white);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+}
+
+.navbar-links .btn:hover {
+    background-color: var(--purple-dark);
+    text-decoration: none;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.page-title {
+    color: var(--brown);
+    border-bottom: 3px solid var(--purple);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 2px 8px rgba(90, 62, 43, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(90, 62, 43, 0.15);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--purple-dark);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--beige-dark);
+    color: var(--brown);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+}
+
+.badge.status-Open { background-color: var(--purple); color: var(--white); }
+.badge.status-Assigned { background-color: var(--brown); color: var(--white); }
+.badge.status-Completed { background-color: #8a8a8a; color: var(--white); }
+
+/* ---------- Forms ---------- */
+form p {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--brown);
+}
+
+input[type=text], input[type=email], input[type=password], input[type=number],
+textarea, select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--beige-dark);
+    border-radius: 6px;
+    background-color: var(--beige);
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--purple);
+    background-color: var(--white);
+}
+
+.btn-primary {
+    background-color: var(--purple);
+    color: var(--white);
+    border: none;
+    padding: 0.65rem 1.4rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--purple-dark);
+}
+
+/* ---------- Alerts / messages ---------- */
+.alert {
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.alert-success { background-color: #e4d9f5; color: var(--purple-dark); border: 1px solid var(--purple); }
+.alert-error   { background-color: #f5d9d9; color: #7a2b2b; border: 1px solid #b04d4d; }
+
+/* ---------- Contract notice (Part 5) ---------- */
+.contract-notice {
+    background-color: var(--beige-dark);
+    border-left: 4px solid var(--purple);
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    margin: 1.2rem 0;
+    font-style: italic;
+    color: var(--brown);
+}
+
+/* ---------- AI box (Part 5) ---------- */
+.ai-box {
+    background-color: #efe6d8;
+    border: 1px dashed var(--brown);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+}
+
+.ai-box h4 {
+    margin-top: 0;
+    color: var(--purple-dark);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--brown);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}

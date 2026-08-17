@@ -1,0 +1,30 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Bids on {{ task.title }} | TaskHive{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Bids on "{{ task.title }}"</h1>
+
+    {% if bids %}
+        <form method="post">
+            {% csrf_token %}
+            {% for bid in bids %}
+                <div class="card">
+                    <h3>{{ bid.freelancer.username }} &mdash; ${{ bid.amount }}</h3>
+                    <p>{{ bid.message }}</p>
+                    <p style="font-size:0.85rem; opacity:0.7;">Submitted {{ bid.created_at|date:"d M Y, H:i" }}</p>
+
+                    {% if task.status == 'Open' %}
+                        <button type="submit" name="bid_id" value="{{ bid.pk }}" class="btn-primary">
+                            Choose this Freelancer
+                        </button>
+                    {% elif task.winning_bid == bid %}
+                        <span class="badge status-Assigned">Winner ✓</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </form>
+    {% else %}
+        <p>No bids yet on this task.</p>
+    {% endif %}
+{% endblock %}
